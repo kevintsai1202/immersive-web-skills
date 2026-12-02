@@ -30,7 +30,7 @@
 - **电影开场动画 → FLIP 无缝转场进入网页：** 开头由 120 BPM 短片（Canvas 2D 火花＋Web Audio 合成音效）开场，主标通过 FLIP 坐标接力直接飞入首屏 `<h1>`，搭配 `intro-pending` 防闪现与 `localStorage` 记忆。
 - **视窗安全的滚动编排：** 以 `PIN_MIN_H`（`880px`）保护笔记本视窗，多 Pin 区块严格用递减 `refreshPriority`＋`ScrollTrigger.sort()` 排序，结合无框 3D 透明分层拆解与零裁切 16:9 剧院切换。
 - **零抖动动态数据图表转换：** 结合 `tabular-nums` 等宽跳数、`Flip` 条形图排名换位、`DrawSVGPlugin` 折线／圆环描边与 `MorphSVGPlugin` 数据平滑变形。
-- **四层声音混音台与媒体韧性：** 遵守默认静音与单一讲话权、剪前／剪后 A/B 自动轮播对照、人声触发 BGM 压低（20%）、`IntersectionObserver` 视频节流与 R2 CDN 卡顿自动退回本地备份。
+- **四层声音混音台、R2 CDN 加速与降流量架构：** 遵守默认静音与单一讲话权、剪前／剪后 A/B 自动对照、人声压低 BGM（20%），将大量图影抽离至 **Cloudflare R2（0 出口流量费）＋ Edge CDN `immutable` 长效缓存与 `206` 分段串流**，搭配 `IntersectionObserver` 进视窗才播与卡顿自动退回机制。
 - **0px 零位移与渐进增强：** 用 `minmax(0, 1fr)` 锁死互动网格；关闭 JS 或减少动态时 100% 内容完整可读。
 
 ### 在线实战示例网站
@@ -121,7 +121,7 @@ npx skills add kevintsai1202/immersive-web-skills
             ├── cinema-intro-handoff.md        # 120 BPM 五幕片头、Canvas 粒子与 FLIP 转场交棒
             ├── scroll-pin-3d-theater.md       # ScrollTrigger 钉选闸门、3D 分层、全宽剧院与 Dock
             ├── scroll-data-charts.md          # tabular-nums 跳数、Flip 排名、DrawSVG 与 MorphSVG
-            ├── audio-mixer-and-media.md       # 四层声音混音台、A/B 对照与 CDN 卡顿退回
+            ├── audio-mixer-and-media.md       # 四层混音台、R2 CDN 206 分段串流、降流量与卡顿退回
             └── qa-and-layout-guards.md        # 实战 7 大避坑表与多视窗自动化验收
 ```
 

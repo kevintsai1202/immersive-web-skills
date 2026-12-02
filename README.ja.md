@@ -30,7 +30,7 @@ GSAP の基本構文を知っていても、AI に没入型サイトを作らせ
 - **シネマイントロ → 本番 Web へのシームレス FLIP トランジション：** 120 BPM・スキップ可能なショートフィルム（Canvas 2D 火花＋Web Audio 合成音）で始まり、最後にタイトルが FLIP 座標計算で直接 Hero `<h1>` へ飛び込みます（`intro-pending` チラつき防止＋`localStorage` 記憶）。
 - **ビューポート安全ゲート付きスクロール演出：** `PIN_MIN_H`（`880px`）でノート PC の見切れを防ぎ、複数 Pin を降順 `refreshPriority` ＋ `ScrollTrigger.sort()` で整列。フレームレス 3D 透過レイヤーとフルワイド 16:9 シアターを実現します。
 - **ゼロジッター動的データチャート変換：** `tabular-nums` カウントアップ、`Flip` 順位入れ替え、`DrawSVGPlugin` 曲線描画、`MorphSVGPlugin` データモーフィングを統合。
-- **4 層オーディオミキサー＆メディア耐性：** 単一スピーカー排他制御、編集前後の自動 A/B 比較再生、音声連動 BGM ダッキング（20%）、`IntersectionObserver` 動画スロットリング、R2 CDN 停止時のローカルフォールバック。
+- **4 層オーディオミキサー、R2 CDN 高速化＆トラフィック削減：** 単一スピーカー排他制御、前後 A/B 比較、音声連動 BGM ダッキング（20%）に加え、大容量画像・MP4 を **Cloudflare R2（転送料金ゼロ）＋ Edge CDN `immutable` キャッシュ＆`206` 範囲ストリーミング**へ分離し、`IntersectionObserver` 制御と CDN フォールバックを組み合わせています。
 - **0px レイアウトシフト＆プログレッシブ・エンハンスメント：** `minmax(0, 1fr)` でガタつきをゼロにし、JS 無効・モーション軽減設定でも 100% 閲覧可能です。
 
 ### オンライン実例サイト（Live Examples）
@@ -121,7 +121,7 @@ npx skills add kevintsai1202/immersive-web-skills
             ├── cinema-intro-handoff.md        # 120 BPM 5幕イントロ、Canvas パーティクル＆FLIP ハンドオフ
             ├── scroll-pin-3d-theater.md       # ScrollTrigger ピンゲート、3D 分解、16:9 シアター＆Dock
             ├── scroll-data-charts.md          # tabular-nums KPI、Flip 順位入替、DrawSVG＆MorphSVG
-            ├── audio-mixer-and-media.md       # 4 層オーディオミキサー、A/B 比較＆CDN フォールバック
+            ├── audio-mixer-and-media.md       # 4 層ミキサー、R2 CDN 206 範囲配信・トラフィック削減・フォールバック
             └── qa-and-layout-guards.md        # 実戦トラブル対策 7 選＆マルチビューポート検証
 ```
 

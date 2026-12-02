@@ -30,7 +30,7 @@ This skill installs **battle-tested production architecture** on top of GSAP:
 - **Seamless Cinema Intro → FLIP Hero Handoff:** Opens with a 120 BPM skippable short film (Canvas 2D sparks + Web Audio SFX) whose headline physically morphs via FLIP coordinates straight into the Hero `<h1>` (`intro-pending` anti-FOUC gate + `localStorage` memory).
 - **Viewport-Safe Scroll Choreography:** Guards pinning behind `PIN_MIN_H` (`min-height: 880px`), orders multi-pin sections with descending `refreshPriority` + `ScrollTrigger.sort()`, and pairs 3D glass-layer anatomy with zero-crop 16:9 theater tabs.
 - **Zero-Jitter Dynamic Data Conversions:** Combines `tabular-nums` KPI counters, `Flip` ranking swaps, `DrawSVGPlugin` curves, and `MorphSVGPlugin` dataset morphing.
-- **Four-Layer Audio Mixer & Media Resilience:** Single-speaker exclusivity, automated Before/After A/B voice comparisons, speech-triggered BGM ducking (20%), `IntersectionObserver` video throttling, and Cloudflare R2 CDN fallback.
+- **Four-Layer Audio Mixer, R2 CDN Acceleration & Bandwidth Savings:** Single-speaker exclusivity, Before/After A/B voice comparisons, speech-triggered BGM ducking (20%), offloading heavy images/MP4s to **Cloudflare R2 (zero egress fees)** + **Edge CDN `immutable` caching & `206 Partial Content` streaming**, `IntersectionObserver` video throttling, and automatic stall fallback.
 - **0px Layout Shift & Progressive Enhancement:** `minmax(0, 1fr)` grid locking prevents jitter, and 100% of text/media stays readable even without JS or motion.
 
 ### Live Production Examples
@@ -121,7 +121,7 @@ Or manually copy `skills/immersive-web-storytelling` into your agent's global or
             ├── cinema-intro-handoff.md        # 120 BPM 5-act intro, Canvas particles & FLIP Hero handoff
             ├── scroll-pin-3d-theater.md       # ScrollTrigger pin gates, 3D layers, 16:9 theater & dock
             ├── scroll-data-charts.md          # tabular-nums KPIs, Flip rank swaps, DrawSVG & MorphSVG
-            ├── audio-mixer-and-media.md       # 4-layer audio mixer, A/B demos & CDN stall fallback
+            ├── audio-mixer-and-media.md       # 4-layer audio mixer, R2 CDN 206 streaming & bandwidth savings
             └── qa-and-layout-guards.md        # Production pitfalls & multi-viewport verification
 ```
 

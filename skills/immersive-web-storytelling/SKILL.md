@@ -49,7 +49,7 @@ npx skills add greensock/gsap-skills --skill gsap-core gsap-scrolltrigger gsap-t
 | **電影級開場片頭 ＋ FLIP 交棒首屏 H1**（Canvas 火花、Web Audio 120 BPM 合成音效、首次記憶、Esc 略過） | `references/cinema-intro-handoff.md` | `aicut.mov` (`intro.js`) ＋ `subtutor.aicut.mov` (`js/intro.js`) |
 | **ScrollTrigger 釘選捲動敘事**（3D 透明多層拆解、全寬劇院切換、多 Pin `refreshPriority` 排序、底部時間碼 Dock） | `references/scroll-pin-3d-theater.md` | `aicut.mov` (`#anatomy-3d`, `#fx-showcase`) ＋ `subtutor.aicut.mov` (`js/core.js`) |
 | **動態數據圖表與數據轉換效果**（`tabular-nums` KPI 跳數、長條生長與 Flip 排名換位、`DrawSVG` 描邊、`MorphSVG` 曲線變形） | `references/scroll-data-charts.md` | GSAP + SVG 數據視覺化規範 |
-| **四層聲音混音台與媒體韌性**（A/B 剪前剪後輪播、BGM 避讓、影片進出視窗節流、R2 CDN 退回看守） | `references/audio-mixer-and-media.md` | `subtutor.aicut.mov` (`js/sound.js`, `js/core.js`) ＋ `aicut.mov` (Audio Ducking) |
+| **四層聲音混音台、R2 CDN 加速降流量與媒體韌性**（A/B 剪前剪後輪播、BGM 避讓、R2 零流量費抽離、206 分段串流、Edge 長效快取與退回看守） | `references/audio-mixer-and-media.md` | `subtutor.aicut.mov` (`js/sound.js`, `js/core.js`) ＋ `aicut.mov` (R2 `206` ＋ Audio Ducking) |
 | **實戰避坑與多視窗自動化驗收**（GSAP `xPercent` 防偏移、Hero 0px 鎖定、pinFit 高度驗收清單） | `references/qa-and-layout-guards.md` | 兩站實測踩坑總結 |
 
 ---
