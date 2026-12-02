@@ -7,75 +7,83 @@
 
 # Immersive Web Storytelling Skills
 
-> A production-tested Agent Skill suite for building **cinema-grade, scroll-driven storytelling websites** — distilled from real shipping examples: **[aicut.mov](https://aicut.mov)** and **[subtutor.aicut.mov](https://subtutor.aicut.mov)**.
+> Stop shipping broken GSAP landing pages that cut off on laptops, shift layouts, or block content. Turn any product page into a **cinema-grade, scroll-driven timeline** — proven in production on **[aicut.mov](https://aicut.mov)** and **[subtutor.aicut.mov](https://subtutor.aicut.mov)**.
 
-## Live Production Examples
+---
+
+## 1. The Pain Points (Why Most AI-Generated GSAP Pages Break)
+
+Even when an AI knows basic GSAP syntax, immersive storytelling pages routinely fail in production:
+
+1. **Disjointed Intros & Blank-Screen Risk:** Opening animations hard-cut to the hero page, replay endlessly on every refresh, or permanently lock visitors behind an overlay if JS/CDN fails.
+2. **Clipped Pinned Sections on Laptops:** Checking only `min-width` causes `ScrollTrigger` `pin: true` stages to overflow off the bottom of `1366×768` or 125%-scaled laptop screens.
+3. **Colliding Pins & Off-Center Text:** Multiple `ScrollTrigger` pins on one page miscalculate trigger offsets, and GSAP animations overwrite CSS `translate(-50%, -50%)`, pushing centered headlines off-screen.
+4. **Video Jitter, Overlapping Audio & CDN Stalls:** Auto-playing multiple `<video>` elements chokes the main thread, multiple voices talk over BGM simultaneously, and edge HTTP/3 stalls freeze the stage.
+5. **Layout Shifts & Zero Accessibility Fallback:** Tab switches expand grids and push content down, while enabling `prefers-reduced-motion` hides elements stuck at `opacity: 0`.
+
+---
+
+## 2. What This Skill Solves (Real-World Results First)
+
+This skill installs **battle-tested production architecture** on top of GSAP:
+
+- **Seamless Cinema Intro → FLIP Hero Handoff:** Opens with a 120 BPM skippable short film (Canvas 2D sparks + Web Audio SFX) whose headline physically morphs via FLIP coordinates straight into the Hero `<h1>` (`intro-pending` anti-FOUC gate + `localStorage` memory).
+- **Viewport-Safe Scroll Choreography:** Guards pinning behind `PIN_MIN_H` (`min-height: 880px`), orders multi-pin sections with descending `refreshPriority` + `ScrollTrigger.sort()`, and pairs 3D glass-layer anatomy with zero-crop 16:9 theater tabs.
+- **Zero-Jitter Dynamic Data Conversions:** Combines `tabular-nums` KPI counters, `Flip` ranking swaps, `DrawSVGPlugin` curves, and `MorphSVGPlugin` dataset morphing.
+- **Four-Layer Audio Mixer & Media Resilience:** Single-speaker exclusivity, automated Before/After A/B voice comparisons, speech-triggered BGM ducking (20%), `IntersectionObserver` video throttling, and Cloudflare R2 CDN fallback.
+- **0px Layout Shift & Progressive Enhancement:** `minmax(0, 1fr)` grid locking prevents jitter, and 100% of text/media stays readable even without JS or motion.
+
+### Live Production Examples
 
 | Website | Live URL | Key Immersive Techniques |
 | :--- | :--- | :--- |
 | **AI Cut Movie** | **[https://aicut.mov](https://aicut.mov)** | 120 BPM Canvas + Web Audio cinema intro → FLIP Hero handoff, scroll-pinned 3D glass layers, full-width 16:9 theater |
 | **SubTutor 字導字演** | **[https://subtutor.aicut.mov](https://subtutor.aicut.mov)** | Cinema intro → `<h1>` FLIP handoff, `PIN_MIN_H` (880px) scroll pins, 4-layer A/B audio mixer, Lenis smooth scroll |
 
-## Why This Skill? (Built on `greensock/gsap-skills`)
+### Live Motion Demos (Auto-Playing GIFs)
 
-- **GreenSock Official [`greensock/gsap-skills`](https://skills.sh/greensock/gsap-skills/gsap-core) *(Required Foundation)*:** Covers low-level GSAP API syntax (`gsap-core`, `gsap-scrolltrigger`, `gsap-timeline`, `gsap-plugins`, `gsap-performance`, React/framework adapters).
-- **This Package (`immersive-web-storytelling`) *(Architecture & Production Layer)*:** Turns an entire landing page into a **playable film timeline** where an opening cinema film transitions seamlessly straight into the live interactive page, and scroll acts as the playhead:
-  1. **Cinema Intro → Seamless FLIP Transition into Live Page:** Both `aicut.mov` and `subtutor.aicut.mov` open with a 120 BPM skippable short film (Canvas 2D sparks + Web Audio synthesized SFX) whose headline physically morphs via FLIP coordinates straight into the live Hero `<h1>` — zero hard cuts.
-  2. **Scroll-as-Playhead (`ScrollTrigger` + `Lenis`):** Viewport height safety gates (`PIN_MIN_H`), descending `refreshPriority` + `ScrollTrigger.sort()` for multi-pin pages, frameless 3D glass-layer anatomy, and full-width 16:9 theater switching.
-  3. **Dynamic Data Charts & Transitions:** `tabular-nums` zero-jitter KPI counters, `Flip` bar-chart rank swaps, `DrawSVGPlugin` scroll-drawn lines/donuts, and `MorphSVGPlugin` dataset morphing.
-  4. **Four-Layer Audio Mixer & Media Resilience:** Single speaker exclusivity, automated Before/After A/B voice comparisons, speech-triggered BGM ducking, `IntersectionObserver` video throttling, and Cloudflare R2 CDN stall fallback.
-  5. **Progressive Enhancement & 0px Shift:** Content remains 100% readable when JS fails or `prefers-reduced-motion` is enabled; `minmax(0, 1fr)` grid locking prevents layout shifts.
-
----
-
-## Live Motion Demos (Auto-Playing GIFs)
-
-> GitHub README does not natively autoplay `<video>` embeds reliably across clients, so these real browser recordings are exported with two-pass FFmpeg palette optimization as lightweight GIFs.
-
-### 1. Cinema Intro → Seamless FLIP Transition into Live Hero (`aicut.mov` / `subtutor.aicut.mov`)
-> Signature technique used on **both sites**: the 120 BPM full-screen cinema intro drops the headline with shockwaves & sparks, then FLIP-morphs its exact bounding box straight into the live Hero `<h1>` while the NLE timeline kicks off underneath.
+#### Cinema Intro → Seamless FLIP Transition into Live Hero (`aicut.mov` / `subtutor.aicut.mov`)
+> Signature technique used on **both sites**: the 120 BPM cinema intro drops the headline with shockwaves & sparks, then FLIP-morphs its exact bounding box straight into the live Hero `<h1>` while the NLE timeline kicks off underneath.
 
 ![Cinema Intro to Live Page FLIP Transition](assets/demos/aicut-intro-handoff.gif)
 
-### 2. Scroll-Pinned 3D Transparent 5-Layer Breakdown (`aicut.mov`)
-> Scrolling peels 5 translucent `preserve-3d` glass layers (`SFX` → `BGM` → `Transitions` → `Voiceover` → `Main Video`) one by one inside a height-safe `ScrollTrigger` pin.
+#### Scroll-Pinned 3D Transparent 5-Layer Breakdown (`aicut.mov`)
+> Scrolling peels 5 translucent `preserve-3d` glass layers (`SFX` → `BGM` → `Transitions` → `Voiceover` → `Main Video`) inside a height-safe `ScrollTrigger` pin.
 
 ![Scroll-Pinned 3D Transparent Layers](assets/demos/aicut-3d-anatomy.gif)
 
-### 3. Full-Width 16:9 Motion Reel Theater Scrub (`aicut.mov`)
-> Scrolling scrubs across 4 full-width 16:9 showcases synced with top tab navigation (`refreshPriority` ordered after the 3D section above it).
+#### Full-Width 16:9 Motion Reel Theater Scrub (`aicut.mov`)
+> Scrolling scrubs across 4 full-width 16:9 showcases synced with top tab navigation (`refreshPriority` ordered cleanly after the 3D section above it).
 
 ![Full-Width 16:9 Motion Reel Theater](assets/demos/aicut-theater.gif)
 
-### 4. Pinned Interactive Transcript Cut & Waveform Ripple (`subtutor.aicut.mov`)
-> Locked behind `PIN_MIN_H` (880px safety gate): pressing `Ctrl+Delete` triggers the desktop recording and interactive transcript timeline to collapse seamlessly (`-1.92s`).
+#### Pinned Interactive Transcript Cut & Waveform Ripple (`subtutor.aicut.mov`)
+> Guarded behind `PIN_MIN_H` (880px): triggering `Ctrl+Delete` collapses the desktop recording and transcript waveform timeline seamlessly (`-1.92s`).
 
 ![Pinned Transcript Cut & Waveform Ripple](assets/demos/subtutor-wordcut.gif)
 
----
+### High-Resolution Key Screenshots (`1440×900`)
 
-## High-Resolution Key Screenshots (`1440×900`)
+| `aicut.mov` Hero & Timecode Dock | `aicut.mov` 3D Layer Focus | `aicut.mov` 16:9 Theater |
+| :---: | :---: | :---: |
+| ![aicut Hero](assets/screenshots/aicut-hero.png) | ![aicut 3D](assets/screenshots/aicut-anatomy-3d.png) | ![aicut Theater](assets/screenshots/aicut-theater.png) |
 
-### 1. `aicut.mov` — Hero Stage & Bottom Timecode Dock
-![aicut.mov Hero Stage](assets/screenshots/aicut-hero.png)
-
-### 2. `aicut.mov` — Frameless 3D Layer Focus Detail
-![aicut.mov 3D Layer Anatomy](assets/screenshots/aicut-anatomy-3d.png)
-
-### 3. `aicut.mov` — 16:9 Theater Tab Switch Detail
-![aicut.mov Motion Reel Theater](assets/screenshots/aicut-theater.png)
-
-### 4. `subtutor.aicut.mov` — Dark Amber Timeline & A/B Audio Hero
-![subtutor.aicut.mov Hero](assets/screenshots/subtutor-hero.png)
-
-### 5. `subtutor.aicut.mov` — Word-Cut Pinned Stage Detail
-![subtutor.aicut.mov Word-Cut Pin](assets/screenshots/subtutor-wordcut.png)
+| `subtutor.aicut.mov` Timeline & A/B Audio Hero | `subtutor.aicut.mov` Word-Cut Pinned Stage |
+| :---: | :---: |
+| ![subtutor Hero](assets/screenshots/subtutor-hero.png) | ![subtutor Wordcut](assets/screenshots/subtutor-wordcut.png) |
 
 ---
 
-## Prerequisites & Installation
+## 3. Skill Details (Architecture, Installation & Reference Modules)
 
-**Step 1 (Required):** Install GreenSock's official base skills first so your agent has accurate core GSAP & ScrollTrigger syntax:
+### How It Pairs with `greensock/gsap-skills`
+
+- **GreenSock Official [`greensock/gsap-skills`](https://skills.sh/greensock/gsap-skills/gsap-core) *(Required Foundation)*:** Provides core GSAP API syntax (`gsap-core`, `gsap-scrolltrigger`, `gsap-timeline`, `gsap-plugins`, `gsap-performance`, React/framework adapters).
+- **This Package (`immersive-web-storytelling`) *(System Architecture & Guardrails)*:** Orchestrates full-page cinema intros, scroll-as-playhead pinning, audio mixers, data transitions, and automated layout QA.
+
+### Prerequisites & Installation
+
+**Step 1 (Required):** Install GreenSock's official base skills first:
 
 ```bash
 # Install the full official GSAP skill suite (Recommended)
@@ -92,13 +100,10 @@ npx skills add kevintsai1202/immersive-web-skills
 ```
 
 Or manually copy `skills/immersive-web-storytelling` into your agent's global or project skills directory:
-
 - **Claude Code:** `~/.claude/skills/immersive-web-storytelling`
 - **Antigravity / Agents:** `~/.agents/skills/immersive-web-storytelling`
 
----
-
-## Repository Layout & Reference Modules
+### Repository Layout & Modules
 
 ```text
 .
@@ -120,8 +125,6 @@ Or manually copy `skills/immersive-web-storytelling` into your agent's global or
             └── qa-and-layout-guards.md        # Production pitfalls & multi-viewport verification
 ```
 
----
-
-## Quick Prompt Example
+### Quick Prompt Example
 
 > Use `immersive-web-storytelling` (with `gsap-core` and `gsap-scrolltrigger`) to build an immersive dark-mode product launch page: start with a skippable Canvas + Web Audio cinema intro that smoothly transitions via FLIP straight into the Hero `<h1>`, followed by a pinned 3D layered architecture breakdown with `PIN_MIN_H` protection and a scroll-synced timecode dock. Keep the layout 100% readable when `prefers-reduced-motion` is enabled.
