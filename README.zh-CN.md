@@ -7,7 +7,14 @@
 
 # Immersive Web Storytelling Skills（沉浸式电影级网页技能包）
 
-> 专为打造**“电影级沉浸式叙事网页”**设计的 Agent Skill 套件，完整提炼自真实上线网站 **`aicut.mov`** 与 **`subtutor.aicut.mov`** 的架构与避坑经验。
+> 专为打造**“电影级沉浸式叙事网页”**设计的 Agent Skill 套件，完整提炼自真实上线示例网站：**[aicut.mov](https://aicut.mov)** 与 **[subtutor.aicut.mov](https://subtutor.aicut.mov)**。
+
+## 在线实战示例网站
+
+| 网站名称 | 在线网址 | 核心沉浸式网页技巧 |
+| :--- | :--- | :--- |
+| **AI Cut Movie** | **[https://aicut.mov](https://aicut.mov)** | 120 BPM Canvas + Web Audio 电影片头 → FLIP 交棒首屏、滚动钉选 3D 透明分层、全宽 16:9 剧院切换 |
+| **字导字演 SubTutor** | **[https://subtutor.aicut.mov](https://subtutor.aicut.mov)** | 开场片头 → `<h1>` FLIP 无缝转场、`PIN_MIN_H`（880px）高度保护钉选、四层 A/B 混音台、Lenis 平滑滚动 |
 
 ## 为什么需要这套技能？（与官方 `greensock/gsap-skills` 的分工）
 

@@ -7,7 +7,14 @@
 
 # Immersive Web Storytelling Skills
 
-> 映画のような没入型・スクロール連動ストーリーテリング Web サイトを構築するための Agent Skill パッケージです。実運用中の本番サイト **`aicut.mov`** と **`subtutor.aicut.mov`** から設計パターンと実践的なノウハウを抽出しています。
+> 映画のような没入型・スクロール連動ストーリーテリング Web サイトを構築するための Agent Skill パッケージです。実運用中の本番サンプルサイト **[aicut.mov](https://aicut.mov)** と **[subtutor.aicut.mov](https://subtutor.aicut.mov)** から設計パターンを抽出しています。
+
+## オンライン実例サイト（Live Examples）
+
+| サイト名 | URL | 主な没入型 Web テクニック |
+| :--- | :--- | :--- |
+| **AI Cut Movie** | **[https://aicut.mov](https://aicut.mov)** | 120 BPM Canvas ＋ Web Audio シネマイントロ → FLIP ハンドオフ、スクロール連動 3D 透過レイヤー、16:9 シアター |
+| **字導字演 SubTutor** | **[https://subtutor.aicut.mov](https://subtutor.aicut.mov)** | イントロ → `<h1>` シームレス FLIP 移行、`PIN_MIN_H`（880px）ピン保護、4 層 A/B ミキサー、Lenis スクロール |
 
 ## このスキルの役割（公式 `greensock/gsap-skills` との違い）
 

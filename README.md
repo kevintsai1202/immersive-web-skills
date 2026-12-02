@@ -7,7 +7,14 @@
 
 # Immersive Web Storytelling Skills
 
-> A production-tested Agent Skill suite for building **cinema-grade, scroll-driven storytelling websites** — distilled from real shipping sites **`aicut.mov`** and **`subtutor.aicut.mov`**.
+> A production-tested Agent Skill suite for building **cinema-grade, scroll-driven storytelling websites** — distilled from real shipping examples: **[aicut.mov](https://aicut.mov)** and **[subtutor.aicut.mov](https://subtutor.aicut.mov)**.
+
+## Live Production Examples
+
+| Website | Live URL | Key Immersive Techniques |
+| :--- | :--- | :--- |
+| **AI Cut Movie** | **[https://aicut.mov](https://aicut.mov)** | 120 BPM Canvas + Web Audio cinema intro → FLIP Hero handoff, scroll-pinned 3D glass layers, full-width 16:9 theater |
+| **SubTutor 字導字演** | **[https://subtutor.aicut.mov](https://subtutor.aicut.mov)** | Cinema intro → `<h1>` FLIP handoff, `PIN_MIN_H` (880px) scroll pins, 4-layer A/B audio mixer, Lenis smooth scroll |
 
 ## Why This Skill? (Built on `greensock/gsap-skills`)
 
